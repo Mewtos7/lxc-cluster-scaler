@@ -1,36 +1,29 @@
 package database
 
 import (
-	"database/sql"
 	"log"
 
-	_ "modernc.org/sqlite"
+	"lxcclusterscaler/internal/models"
+
+	"github.com/glebarez/sqlite"
+
+	"gorm.io/gorm"
 )
 
 func InitializeDatabase() {
-	db, err := sql.Open("sqlite", "./scaler_data.db")
+	// Connect to the database
+
+	db, err := gorm.Open(sqlite.Open("lxcclusterscaler.db"))
 	if err != nil {
-		log.Printf("Error %s when opening DB\n", err)
+		log.Fatalf("Error %s when opening DB\n", err)
 	}
 
-	sql := `CREATE TABLE IF NOT EXISTS scaler_cluster (
-        id INTEGER PRIMARY KEY,
-        name TEXT NOT NULL,
-        ip TEXT,
-        status TEXT NOT NULL,
-		created_at DATETIME NOT NULL,
-		last_changed DATETIME
-    );`
-
-	_, err = db.Exec(sql)
+	// Auto migrate the NodeServer model to create the table if it doesn't exist
+	err = db.AutoMigrate(models.NodeServer{})
 	if err != nil {
-		log.Printf("Error %s when creating table\n", err)
+		log.Fatalf("Error %s when migrating DB\n", err)
 	}
+
 	log.Printf("Database initialized successfully")
-
-	err = db.Close()
-	if err != nil {
-		log.Printf("Error %s when closing DB\n", err)
-	}
 
 }

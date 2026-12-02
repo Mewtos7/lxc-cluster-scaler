@@ -12,5 +12,5 @@ var cloudprovider = "hetzner"
 func main() {
 	log.Println("Starting scaler startup...")
 	database.InitializeDatabase()
-	server.CreateServer(cloudprovider)
+	server.CreateNodeServer(cloudprovider)
 }

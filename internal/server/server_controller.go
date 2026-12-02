@@ -6,11 +6,16 @@ import (
 	"lxcclusterscaler/internal/cloud/hetzner"
 )
 
-func CreateServer(provider string) {
+func CreateNodeServer(provider string) {
 	log.Println("Selecting cloud provider:", provider)
 	switch provider {
 	case "hetzner":
-		hetzner.CreateHetznerServer()
+		NodeServer := hetzner.CreateHetznerServer()
+		if NodeServer.Status == "Error" {
+			log.Println("Error creating Hetzner server")
+			return
+		}
+		log.Printf("Node server created: %s\n", NodeServer.Name)
 	default:
 		log.Println("Unsupported provider")
 	}

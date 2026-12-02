@@ -5,6 +5,8 @@ import (
 	"log"
 	"os"
 
+	"lxcclusterscaler/internal/models"
+
 	"github.com/hetznercloud/hcloud-go/v2/hcloud"
 )
 
@@ -16,7 +18,7 @@ func init() {
 	}
 }
 
-func CreateHetznerServer() {
+func CreateHetznerServer() models.NodeServer {
 	log.Println("Creating Hetzner server...")
 
 	client := hcloud.NewClient(hcloud.WithToken(hcloud_token))
@@ -39,10 +41,20 @@ func CreateHetznerServer() {
 	})
 	if err != nil {
 		log.Printf("Error %s when creating server\n", err)
-		return
+		return models.NodeServer{
+			Status: "Error",
+		}
 	}
 
-	server := result.Server
+	hetznerServer := result.Server
 
-	log.Printf("Server created: %s\n", server.Name)
+	NodeServer := models.NodeServer{
+		Name:        hetznerServer.Name,
+		IP:          hetznerServer.PublicNet.IPv4.IP.String(),
+		Status:      string(hetznerServer.Status),
+		LastChanged: hetznerServer.Created.String(),
+		CreatedAt:   hetznerServer.Created.String(),
+	}
+
+	return NodeServer
 }
