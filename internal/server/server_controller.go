@@ -4,6 +4,7 @@ import (
 	"log"
 
 	"lxcclusterscaler/internal/cloud/hetzner"
+	"lxcclusterscaler/internal/database"
 )
 
 func CreateNodeServer(provider string) {
@@ -16,6 +17,7 @@ func CreateNodeServer(provider string) {
 			return
 		}
 		log.Printf("Node server created: %s\n", NodeServer.Name)
+		database.InsertNodeServer(NodeServer)
 	default:
 		log.Println("Unsupported provider")
 	}
