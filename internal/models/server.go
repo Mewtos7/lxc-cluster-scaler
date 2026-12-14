@@ -8,4 +8,5 @@ type NodeServer struct {
 	LastChanged string
 	CreatedAt   string
 	NetworkID   int64
+	ClusterID   string
 }
