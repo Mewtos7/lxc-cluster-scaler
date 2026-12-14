@@ -9,11 +9,11 @@ import (
 	"lxcclusterscaler/internal/models"
 )
 
-func CreateNetwork(provider string) models.ClusterNetwork {
-	log.Println("Creating network with provider:", provider)
+func CreateNetwork(cloudprovider string) models.ClusterNetwork {
+	log.Println("Creating network with provider:", cloudprovider)
 	network := models.ClusterNetwork{}
 
-	switch provider {
+	switch cloudprovider {
 	case "hetzner":
 		var hcloud_token = os.Getenv("HCLOUD_TOKEN")
 		if hcloud_token == "" {
@@ -26,7 +26,7 @@ func CreateNetwork(provider string) models.ClusterNetwork {
 	}
 
 	if network.Status == "Error" {
-		log.Println("Error creating network")
+		log.Println("Network status is error")
 		return models.ClusterNetwork{Status: "Error"}
 	}
 
